@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ForgeWorklog Ledger</title>
+    <meta
+      name="description"
+      content="Zero-egress privacy policy for ForgeWorklog Ledger, a 100% Runs on Atlassian Forge app for Jira Cloud."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ForgeWorklog Ledger</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Home &amp; Docs</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="hero-eyebrow">Effective Date: December 22, 2026 · ForgeWorklog Labs</p>
+          <h1>Privacy Policy (Zero External Egress)</h1>
+          <p>
+            ForgeWorklog Ledger is engineered as a 100% pure Atlassian Forge application (<strong>Runs on Atlassian</strong>).
+            Customer Jira worklogs, rate cards, and period locks never leave Atlassian's cloud infrastructure.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="doc-block">
+            <h3>1. Data Architecture &amp; Zero Egress</h3>
+            <ul>
+              <li><strong>No External Servers:</strong> Our Forge manifest declares zero <code>permissions.external</code> fetch or egress domains.</li>
+              <li><strong>Atlassian-Hosted Storage Only:</strong> Rate cards, client contact mappings, approved period locks, and tamper alerts are stored exclusively in Atlassian Forge Key-Value Storage (<code>storage:app</code>) within your Jira site's data residency region.</li>
+              <li><strong>Strictly Read-Only Jira Access:</strong> Uses only <code>read:jira-work</code> and <code>read:jira-user</code> scopes. The app never modifies or deletes your Jira issues or worklogs.</li>
+            </ul>
+          </article>
+
+          <article class="doc-block">
+            <h3>2. Data Processed &amp; Retention</h3>
+            <ul>
+              <li><strong>Data Accessed:</strong> Jira issue keys, summaries, project keys, labels, worklog durations/timestamps, and worklog author display names/account IDs solely to calculate billable rollups and exports on demand.</li>
+              <li><strong>Subprocessors:</strong> None beyond Atlassian Pty Ltd (Forge platform hosting and Marketplace billing).</li>
+              <li><strong>Deletion &amp; Uninstall:</strong> Uninstalling ForgeWorklog Ledger from your Jira Cloud site automatically removes app access; Atlassian Forge purges app storage according to Atlassian's Forge storage lifecycle policy.</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="doc-block" style="margin-top: 24px">
+          <h3>3. GDPR, Security &amp; Contact</h3>
+          <p>
+            Because ForgeWorklog Ledger processes all data strictly inside Atlassian's infrastructure without external transfers,
+            data residency and cross-border controls align directly with your Jira Cloud site settings. For privacy inquiries or
+            data subject requests, contact <a href="mailto:drebadihamid@gmail.com">drebadihamid@gmail.com</a> or visit our
+            <a href="./support.html">Support Portal</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeWorklog Labs · Runs on Atlassian Zero-Egress Architecture</span>
+        <span><a href="./index.html">Docs</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

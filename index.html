@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeWorklog Ledger — Zero-Egress Jira Time &amp; Billable Cost Rollups</title>
+    <meta
+      name="description"
+      content="Fast, native Atlassian Forge Jira timesheet approvals, billable cost rollups, and Xero/QuickBooks exports. Zero external servers, zero JQL worklogAuthor corruption, 40–60% lower cost."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">ForgeWorklog Ledger</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#calculator">Savings Calculator</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#migration">10-Min Tempo Switch</a>
+          <a href="#security">Security &amp; Zero Egress</a>
+        </nav>
+        <a href="#pricing" class="btn btn-primary" id="header-cta">View Pricing</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="hero-eyebrow">100% Pure Atlassian Forge · Runs on Atlassian · Self-Serve Billing</p>
+          <h1>Jira timesheet approvals &amp; client billing — without the legacy price tag.</h1>
+          <p class="hero-subtitle">
+            Turn native Jira worklogs into approved, tamper-checked billing ledgers and Xero or QuickBooks
+            draft invoices in seconds. Zero external servers, zero JavaScript iframe bloat, and zero broken
+            <code>worklogAuthor</code> JQL queries.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary" id="hero-calc-btn">Calculate Tempo Savings</a>
+            <a href="#migration" class="btn btn-secondary" id="hero-migrate-btn">10-Minute Migration Guide</a>
+          </div>
+
+          <div class="proof-strip">
+            <div class="proof-item">
+              <strong>Zero External Egress</strong>
+              <span>Hosted 100% inside Atlassian Forge. Customer data never leaves your Jira residency boundary.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Read-Only Jira Scopes</strong>
+              <span>Never overwrites worklogs under a service account — native JQL author reports keep working.</span>
+            </div>
+            <div class="proof-item">
+              <strong>SHA-256 Period Locks</strong>
+              <span>Approve billing periods once and automatically catch any post-lock edits or deletions.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Flat Team Pricing</strong>
+              <span>Predictable $69–$279/mo tiers instead of punitive per-seat jumps across your whole Jira org.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="calculator">
+        <div class="container">
+          <div class="section-header">
+            <h2>Tempo Timesheets vs. ForgeWorklog Ledger Calculator</h2>
+            <p>
+              Estimate your exact monthly and annual savings against published Atlassian Marketplace Cloud
+              per-user pricing when switching to flat team tiers.
+            </p>
+          </div>
+
+          <div class="calc-panel">
+            <div>
+              <div class="control-group">
+                <label class="control-label" for="seat-slider">
+                  <span>Jira Cloud Organization Size</span>
+                  <span class="mono-value" id="seat-count-display">75 Jira users</span>
+                </label>
+                <input
+                  type="range"
+                  id="seat-slider"
+                  min="15"
+                  max="300"
+                  step="5"
+                  value="75"
+                  aria-label="Jira Cloud user count"
+                />
+                <div class="range-ticks">
+                  <span>15</span>
+                  <span>50</span>
+                  <span>100</span>
+                  <span>200</span>
+                  <span>300</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Billing Cycle</span>
+                <div class="toggle-group" role="group" aria-label="Billing Cycle">
+                  <button type="button" class="toggle-btn active" id="cycle-monthly">Monthly</button>
+                  <button type="button" class="toggle-btn" id="cycle-annual">Annual (2 mos free)</button>
+                </div>
+              </div>
+
+              <p class="calc-footnote">
+                Benchmark uses live Atlassian Marketplace Cloud commercial tiers for Timesheets by Tempo
+                ($5.99/user/mo up to 100 users; $4.21/user/mo up to 250 users; $1.99/user/mo up to 1,000 users).
+              </p>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="result-row">
+                <span>Legacy Per-Seat Timesheets</span>
+                <strong class="mono" id="tempo-monthly-cost">$449/mo</strong>
+              </div>
+              <div class="result-row">
+                <span>ForgeWorklog Ledger (<span id="fwl-tier-name">Growth</span>)</span>
+                <strong class="mono" id="fwl-monthly-cost">$149/mo</strong>
+              </div>
+              <div class="result-row">
+                <span>Monthly Savings</span>
+                <strong class="mono" id="monthly-savings">$300/mo</strong>
+              </div>
+              <div class="savings-callout">
+                <div class="label">Estimated 12-Month Savings</div>
+                <div class="amount" id="annual-savings">$3,600/year</div>
+                <div id="pct-savings">67% lower than legacy per-seat pricing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <h2>Transparent Self-Serve Pricing</h2>
+            <p>No sales calls required. Start a 30-day Atlassian Marketplace trial and upgrade automatically via Atlassian billing.</p>
+          </div>
+
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Jira Seat Band</th>
+                <th>Monthly</th>
+                <th>Annual (2 mos free)</th>
+                <th>Included Features</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free</strong></td>
+                <td class="mono">1–10 users</td>
+                <td class="mono">$0/mo</td>
+                <td class="mono">$0/yr</td>
+                <td>Full worklog rollups, rate cards, and CSV export</td>
+              </tr>
+              <tr>
+                <td><strong>Team</strong></td>
+                <td class="mono">11–50 users</td>
+                <td class="mono">$69/mo</td>
+                <td class="mono">$690/yr</td>
+                <td>Period approval locks, tamper alerts, Xero/QuickBooks CSV, Tempo importer</td>
+              </tr>
+              <tr>
+                <td><strong>Growth</strong></td>
+                <td class="mono">51–150 users</td>
+                <td class="mono">$149/mo</td>
+                <td class="mono">$1,490/yr</td>
+                <td>Everything in Team + hierarchical user/project rate effective-date versioning</td>
+              </tr>
+              <tr>
+                <td><strong>Scale</strong></td>
+                <td class="mono">151–300+ users</td>
+                <td class="mono">$279/mo</td>
+                <td class="mono">$2,790/yr</td>
+                <td>Everything in Growth + multi-project finance exports &amp; audit trail logs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="migration">
+        <div class="container">
+          <div class="section-header">
+            <h2>Self-Serve Documentation: Switch from Tempo in 10 Minutes</h2>
+            <p>Everything runs asynchronously without onboarding calls or external migration scripts.</p>
+          </div>
+
+          <div class="two-col">
+            <article class="doc-block">
+              <h3>1-Click Tempo CSV Migration Checklist</h3>
+              <ol>
+                <li>Export your last month of worklogs from Tempo Timesheets as CSV.</li>
+                <li>Open <strong>Apps → Worklog Ledger → 1-Click Switch from Tempo</strong> inside Jira.</li>
+                <li>Paste the CSV and click <strong>Import Tempo CSV</strong> to auto-create project rate cards and Xero/QuickBooks client mappings.</li>
+                <li>Run your current month's period rollup, click <strong>Approve &amp; Lock Period</strong>, and export directly to Xero or QuickBooks.</li>
+              </ol>
+            </article>
+
+            <article class="doc-block" id="security">
+              <h3>IT &amp; Security Review Specification (Zero Egress)</h3>
+              <ul>
+                <li><strong>Runtime:</strong> 100% pure Atlassian Forge (<code>nodejs22.x</code>), zero Connect modules.</li>
+                <li><strong>External Network Calls:</strong> None (<code>permissions.external</code> absent from manifest).</li>
+                <li><strong>Jira Access:</strong> Strictly read-only — never writes or modifies Jira issues or worklog authors.</li>
+                <li><strong>Data Residency:</strong> Stored exclusively inside Atlassian Forge App Storage within your Jira site's region.</li>
+              </ul>
+              <pre class="code-snippet">permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app</pre>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeWorklog Ledger · Built 100% on Atlassian Forge (Zero External Egress)</span>
+        <span>
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="./terms.html">Terms &amp; EULA</a> ·
+          <a href="./support.html">Support (&lt;24h SLA)</a>
+        </span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support &amp; SLA — ForgeWorklog Ledger</title>
+    <meta
+      name="description"
+      content="Self-serve documentation, troubleshooting, and asynchronous support SLA for ForgeWorklog Ledger."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ForgeWorklog Ledger</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Home &amp; Docs</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="hero-eyebrow">Async-First Support · Response SLA &lt; 24 Business Hours</p>
+          <h1>Support &amp; Troubleshooting</h1>
+          <p>
+            Need help configuring rate cards, switching from Tempo Timesheets CSV, or exporting to Xero/QuickBooks?
+            Reach us directly via email or GitHub Issues.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="doc-block">
+            <h3>Contact Support</h3>
+            <ul>
+              <li><strong>Support Email:</strong> <a href="mailto:drebadihamid@gmail.com">drebadihamid@gmail.com</a></li>
+              <li><strong>Response SLA:</strong> Within 24 business hours (Monday–Friday, 09:00–17:00 PT).</li>
+              <li><strong>Security Disclosures:</strong> Report suspected vulnerabilities to <a href="mailto:drebadihamid@gmail.com">drebadihamid@gmail.com</a> with subject <code>[SECURITY] ForgeWorklog Ledger</code>.</li>
+            </ul>
+          </article>
+
+          <article class="doc-block">
+            <h3>Quick Troubleshooting</h3>
+            <ul>
+              <li><strong>Missing Worklogs in Rollup:</strong> Confirm your Jira user account has <em>Browse Projects</em> permission on the target projects (ForgeWorklog Ledger respects native Jira <code>asUser</code> permissions).</li>
+              <li><strong>Non-Billable Exclusion:</strong> Add the Jira issue label <code>non-billable</code>, <code>internal</code>, or <code>overhead</code> to exclude hours from client invoice totals while keeping internal cost tracking intact.</li>
+              <li><strong>Post-Lock Drift Alert:</strong> If someone edits a worklog inside an <code>APPROVED_LOCKED</code> period, review the exact delta in the ledger banner or reopen the period with an audit reason.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeWorklog Labs · Self-Serve Documentation &amp; Async Support</span>
+        <span><a href="./index.html">Docs</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
