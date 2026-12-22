@@ -23,15 +23,18 @@ export function estimateForgeWorklogMonthlyUsd(seats, billingCycle = "monthly") 
   let tierName = "Free (1–10 users)";
   if (n <= 10) {
     monthly = 0;
-  } else if (n <= 50) {
-    monthly = 69;
-    tierName = "Team (11–50 users)";
-  } else if (n <= 150) {
-    monthly = 149;
-    tierName = "Growth (51–150 users)";
+  } else if (n <= 100) {
+    monthly = Number((n * 1.9).toFixed(2));
+    tierName = "11–100 users ($1.90/user)";
+  } else if (n <= 250) {
+    monthly = Number((n * 1.25).toFixed(2));
+    tierName = "101–250 users ($1.25/user)";
+  } else if (n <= 1000) {
+    monthly = Number((n * 0.8).toFixed(2));
+    tierName = "251–1,000 users ($0.80/user)";
   } else {
-    monthly = 279;
-    tierName = "Scale (151–300+ users)";
+    monthly = Number((n * 0.5).toFixed(2));
+    tierName = "1,001+ users (Enterprise)";
   }
   const effectiveMonthly = billingCycle === "annual" ? Number(((monthly * 10) / 12).toFixed(2)) : monthly;
   return { tierName, monthlyUsd: effectiveMonthly };
