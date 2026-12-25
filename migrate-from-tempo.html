@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Switch from Tempo Timesheets to a Runs-on-Atlassian Forge App | ForgeWorklog Ledger</title>
+    <meta
+      name="description"
+      content="Compare Tempo Timesheets vs. ForgeWorklog Ledger for Jira Cloud. Keep native worklogAuthor JQL intact, eliminate external server egress, and cut per-seat costs 60–70% with 1-click CSV migration."
+    />
+    <link rel="canonical" href="https://hebadi.github.io/forge-worklog-ledger-docs/migrate-from-tempo.html" />
+    <meta property="og:title" content="Tempo Timesheets Runs-on-Atlassian Alternative | ForgeWorklog Ledger" />
+    <meta property="og:description" content="Zero-egress Jira Cloud time approvals, SHA-256 period locks, and Xero/QuickBooks invoice exports at $1.90/user/mo (11–100 users)." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hebadi.github.io/forge-worklog-ledger-docs/migrate-from-tempo.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ForgeWorklog Ledger overwrite Jira worklogAuthor values?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ForgeWorklog Ledger uses strictly read-only Jira scopes (read:jira-work, read:jira-user) and never writes or reassigns Jira worklogs under a service account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does customer time-tracking data leave Atlassian Cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ForgeWorklog Ledger is a 100% pure Atlassian Forge app with zero external egress permissions. All billing ledgers, rate cards, and SHA-256 period locks stay inside Atlassian Forge App Storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does migrating from Tempo CSV exports take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most teams finish in under 10 minutes by exporting their latest Tempo CSV and pasting it into ForgeWorklog Ledger's built-in 1-Click Tempo CSV importer to pre-populate project rate cards and client mappings."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ForgeWorklog Ledger</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Overview</a>
+          <a href="./index.html#calculator">Savings Calculator</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./migrate-from-tempo.html">Tempo Migration Guide</a>
+          <a href="./support.html">Support</a>
+        </nav>
+        <a href="./index.html#pricing" class="btn btn-primary">View Pricing</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="hero-eyebrow">Connect-to-Forge Migration Guide · Runs on Atlassian · Zero External Egress</p>
+          <h1>Tempo Timesheets Alternative for Jira Cloud — Native Forge, 60–70% Lower Cost.</h1>
+          <p class="hero-subtitle">
+            Built for agencies, consultancies, and security-conscious IT teams who want approved Jira timesheet billing,
+            immutable SHA-256 period locks, and Xero/QuickBooks invoice CSVs without external server egress or broken
+            <code>worklogAuthor</code> JQL filters.
+          </p>
+          <div class="hero-actions">
+            <a href="./index.html#calculator" class="btn btn-primary">Calculate Your Exact Savings</a>
+            <a href="#checklist" class="btn btn-secondary">Jump to 10-Minute Migration Checklist</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Side-by-Side Architecture &amp; Pricing Comparison</h2>
+            <p>Verified architectural facts and published Atlassian Marketplace commercial tiers.</p>
+          </div>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Evaluation Criteria</th>
+                <th>ForgeWorklog Ledger</th>
+                <th>Legacy External-Hosted Timesheet Add-ons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hosting &amp; Data Residency</strong></td>
+                <td>100% pure Atlassian Forge (<code>Runs on Atlassian</code> eligible) · zero external servers</td>
+                <td>External vendor servers &amp; third-party sub-processors require security review</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress Permissions</strong></td>
+                <td>None (<code>permissions.external</code> absent from manifest)</td>
+                <td>Outbound API sync to vendor-hosted cloud infrastructure</td>
+              </tr>
+              <tr>
+                <td><strong>Native <code>worklogAuthor</code> JQL</strong></td>
+                <td>Preserved 100% — strictly read-only Jira scopes (<code>read:jira-work</code>)</td>
+                <td>Service-account sync workflows can obscure original authors in native JQL</td>
+              </tr>
+              <tr>
+                <td><strong>11–100 User Commercial Tier</strong></td>
+                <td class="mono">$1.90/user/mo ($142.50/mo at 75 seats)</td>
+                <td class="mono">$5.99/user/mo ($449.25/mo at 75 seats)</td>
+              </tr>
+              <tr>
+                <td><strong>1–10 User Team Tier</strong></td>
+                <td class="mono">$0/mo flat (all features included)</td>
+                <td class="mono">$10/mo flat</td>
+              </tr>
+              <tr>
+                <td><strong>Tamper-Evident Billing Locks</strong></td>
+                <td>SHA-256 period digest detects any post-approval Jira worklog edit or deletion</td>
+                <td>Manual period reopen/re-export reconciliation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="checklist">
+        <div class="container">
+          <div class="section-header">
+            <h2>10-Minute Self-Serve Migration Checklist</h2>
+            <p>Run in parallel with your existing add-on during your 30-day Atlassian Marketplace trial — zero downtime.</p>
+          </div>
+          <div class="two-col">
+            <article class="doc-block">
+              <h3>Step 1: Export &amp; Import Rate Cards</h3>
+              <ol>
+                <li>Export the last closed billing period from Tempo Timesheets as CSV (preserving Project Key, Account/Client, and User columns).</li>
+                <li>Install <strong>ForgeWorklog Ledger</strong> in Jira Cloud (free for 1–10 users; 30-day free trial for 11+ users).</li>
+                <li>Open <strong>Apps → ForgeWorklog Ledger → 1-Click Tempo CSV Import</strong> and paste your export to auto-map projects, hourly rates, and client billing codes.</li>
+              </ol>
+            </article>
+            <article class="doc-block">
+              <h3>Step 2: Verify Parity &amp; Lock First Period</h3>
+              <ol>
+                <li>Run a parallel rollup against last month's native Jira worklogs and confirm billable totals match to the cent.</li>
+                <li>Click <strong>Approve &amp; Lock Period</strong> to seal the SHA-256 audit hash and verify zero post-lock drift.</li>
+                <li>Export formula-safe Xero or QuickBooks Online draft invoice CSVs, then cancel your legacy timesheet subscription before its next renewal date.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <h2>Frequently Asked Migration Questions</h2>
+          </div>
+          <div class="two-col">
+            <article class="doc-block">
+              <h3>Will IT / InfoSec approve this quickly?</h3>
+              <p>Yes. Because <code>ForgeWorklog Ledger</code> declares zero external egress domains and requests only read-only Jira scopes plus Atlassian-hosted <code>storage:app</code>, there are no third-party servers, cookies, or sub-processors to vet.</p>
+            </article>
+            <article class="doc-block">
+              <h3>Do engineers have to learn a new time-logging UI?</h3>
+              <p>No. Engineers keep logging time on native Jira issues exactly as they already do. Finance and delivery leads simply approve periods and export billable ledgers inside ForgeWorklog Ledger.</p>
+            </article>
+          </div>
+          <p class="calc-footnote" style="margin-top: 24px">
+            <strong>Trademark Notice:</strong> Atlassian, Jira, and Forge are trademarks of Atlassian Pty Ltd. Tempo and Tempo Timesheets are trademarks of Tempo Software. Xero and QuickBooks are trademarks of their respective owners. ForgeWorklog Labs is an independent Atlassian Marketplace vendor.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeWorklog Ledger · Built 100% on Atlassian Forge (Zero External Egress)</span>
+        <span>
+          <a href="./index.html">Home</a> ·
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="./terms.html">Terms &amp; EULA</a> ·
+          <a href="./support.html">Support (&lt;24h SLA)</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
